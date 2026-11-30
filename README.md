@@ -70,7 +70,7 @@ JVM customers should request access to the hardened JVM JAR via email at [suppor
 
 ```kotlin
 dependencies {
-    implementation("cloud.trustpin:kotlin-sdk:7.1.1")
+    implementation("cloud.trustpin:kotlin-sdk:7.1.2")
 }
 ```
 
@@ -78,7 +78,7 @@ dependencies {
 
 ```groovy
 dependencies {
-    implementation 'cloud.trustpin:kotlin-sdk:7.1.1'
+    implementation 'cloud.trustpin:kotlin-sdk:7.1.2'
 }
 ```
 
@@ -88,7 +88,7 @@ dependencies {
 <dependency>
     <groupId>cloud.trustpin</groupId>
     <artifactId>kotlin-sdk</artifactId>
-    <version>7.1.1</version>
+    <version>7.1.2</version>
 </dependency>
 ```
 
@@ -102,8 +102,8 @@ Thin, optional integration artifacts published to Maven Central alongside the SD
 
 ```kotlin
 dependencies {
-    implementation("cloud.trustpin:trustpin-okhttp:7.1.1")  // OkHttp
-    implementation("cloud.trustpin:trustpin-ktor:7.1.1")    // Ktor (OkHttp engine); includes trustpin-okhttp
+    implementation("cloud.trustpin:trustpin-okhttp:7.1.2")  // OkHttp
+    implementation("cloud.trustpin:trustpin-ktor:7.1.2")    // Ktor (OkHttp engine); includes trustpin-okhttp
 }
 ```
 
@@ -504,7 +504,7 @@ same version, starting with 7.0.0.
 
 ```kotlin
 dependencies {
-    implementation("cloud.trustpin:kotlin-attest:7.1.1")
+    implementation("cloud.trustpin:kotlin-attest:7.1.2")
 }
 ```
 
@@ -577,11 +577,13 @@ bound to the operation:
 
 ```kotlin
 // With header binding, let the SDK see this request's Authorization value first.
-val tokenHeaders = TrustPinAttest.attestationHeaders(url, mapOf("Authorization" to listOf(auth)))
+// The result isn't needed: assertionHeaders returns the token header too.
+TrustPinAttest.attestationHeaders(url, mapOf("Authorization" to listOf(auth)))
 val headers = TrustPinAttest.assertionHeaders(sha256(body))   // suspending; assertionHeadersBlocking for Java
 ```
 
-Add both headers to the request, and have your backend pass them with its own
+`headers` holds both the token and the assertion header. Add them to the
+request, and have your backend pass them with its own
 digest to your verifier. Each call costs one round trip to the verifier besides
 your request. For endpoints that reuse the token, a short token lifetime and a
 required binding are the recommended configuration.
