@@ -1,11 +1,13 @@
 package cloud.trustpin.android.sample.fakes
 
 import cloud.trustpin.android.sample.domain.model.AttestationStatus
+import cloud.trustpin.android.sample.domain.model.ConnectionVerdict
 import cloud.trustpin.android.sample.domain.model.DomainError
 import cloud.trustpin.android.sample.domain.model.PinningCredentials
 import cloud.trustpin.android.sample.domain.model.ProtectedCallOutcome
 import cloud.trustpin.android.sample.domain.repository.AttestationRepository
 import cloud.trustpin.android.sample.domain.repository.ConfigurationRepository
+import cloud.trustpin.android.sample.domain.repository.ConnectionRepository
 import cloud.trustpin.android.sample.domain.repository.Logger
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -66,5 +68,16 @@ class FakeAttestationRepository : AttestationRepository {
     override suspend fun reset() {
         resetCalls++
         statusFlow.value = AttestationStatus.Unavailable
+    }
+}
+
+class FakeConnectionRepository : ConnectionRepository {
+    val calls = mutableListOf<Pair<String, Int>>()
+    var error: DomainError? = null
+
+    override suspend fun validate(host: String, port: Int): ConnectionVerdict {
+        calls += host to port
+        error?.let { throw it }
+        return ConnectionVerdict(host, port, matchedPin = "LEAF_KEY", caCoverage = "NOT_CONFIGURED")
     }
 }

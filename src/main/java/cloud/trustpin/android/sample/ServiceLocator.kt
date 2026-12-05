@@ -4,22 +4,22 @@ import android.content.Context
 import cloud.trustpin.android.sample.data.http.PinnedHttpClient
 import cloud.trustpin.android.sample.data.repository.OkHttpNetworkRepository
 import cloud.trustpin.android.sample.data.repository.TrustPinAttestationRepository
-import cloud.trustpin.android.sample.data.repository.TrustPinCertificateRepository
+import cloud.trustpin.android.sample.data.repository.TrustPinConnectionRepository
 import cloud.trustpin.android.sample.data.repository.TrustPinConfigurationRepository
 import cloud.trustpin.android.sample.domain.repository.AttestationRepository
-import cloud.trustpin.android.sample.domain.repository.CertificateRepository
 import cloud.trustpin.android.sample.domain.repository.ConfigurationRepository
+import cloud.trustpin.android.sample.domain.repository.ConnectionRepository
 import cloud.trustpin.android.sample.domain.repository.Logger
 import cloud.trustpin.android.sample.domain.repository.NetworkRepository
 import cloud.trustpin.android.sample.domain.usecase.ConfigurePinningFromAssetsUseCase
 import cloud.trustpin.android.sample.domain.usecase.ConfigurePinningUseCase
-import cloud.trustpin.android.sample.domain.usecase.FetchCertificateUseCase
 import cloud.trustpin.android.sample.domain.usecase.CallProtectedEndpointUseCase
 import cloud.trustpin.android.sample.domain.usecase.CallSensitiveOperationUseCase
 import cloud.trustpin.android.sample.domain.usecase.ResetAttestationUseCase
 import cloud.trustpin.android.sample.domain.usecase.SetUpAttestationUseCase
 import cloud.trustpin.android.sample.domain.usecase.SignOutUseCase
 import cloud.trustpin.android.sample.domain.usecase.TestPinnedConnectionUseCase
+import cloud.trustpin.android.sample.domain.usecase.ValidateConnectionUseCase
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 
@@ -37,7 +37,6 @@ import kotlinx.coroutines.Dispatchers
 class ServiceLocator(
     applicationContext: Context,
     ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    defaultDispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) {
 
     /** One pinned OkHttp client pair per process (built on first use, after pinning is configured). */
@@ -46,7 +45,7 @@ class ServiceLocator(
     val configurationRepository: ConfigurationRepository =
         TrustPinConfigurationRepository(applicationContext, ioDispatcher)
     val networkRepository: NetworkRepository = OkHttpNetworkRepository(pinnedHttpClient)
-    val certificateRepository: CertificateRepository = TrustPinCertificateRepository(defaultDispatcher)
+    val connectionRepository: ConnectionRepository = TrustPinConnectionRepository(ioDispatcher)
 
     /** App attestation (kotlin-attest) over the default instance, paired with `TrustPin.default`. */
     val attestationRepository: AttestationRepository =
@@ -61,8 +60,8 @@ class ServiceLocator(
     fun testPinnedConnectionUseCase(logger: Logger): TestPinnedConnectionUseCase =
         TestPinnedConnectionUseCase(configurationRepository, networkRepository, logger)
 
-    fun fetchCertificateUseCase(logger: Logger): FetchCertificateUseCase =
-        FetchCertificateUseCase(certificateRepository, logger)
+    fun validateConnectionUseCase(logger: Logger): ValidateConnectionUseCase =
+        ValidateConnectionUseCase(connectionRepository, logger)
 
     fun setUpAttestationUseCase(logger: Logger): SetUpAttestationUseCase =
         SetUpAttestationUseCase(configurationRepository, attestationRepository, logger)
