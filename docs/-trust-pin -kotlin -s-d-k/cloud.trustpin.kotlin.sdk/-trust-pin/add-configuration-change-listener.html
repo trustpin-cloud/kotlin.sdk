@@ -2,9 +2,9 @@
 <html class="no-js" lang="en">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
-    <title>fetchCertificate</title>
-    <link href="../../../../images/logo-icon.svg" rel="icon" type="image/svg">
-        <script>var pathToRoot = "../../../../";</script>
+    <title>addConfigurationChangeListener</title>
+    <link href="../../../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../../../";</script>
     <script>document.documentElement.classList.replace("no-js", "js");</script>
     <script>const storage = localStorage.getItem("dokka-dark-mode")
       if (storage == null) {
@@ -20,23 +20,23 @@
       }
     </script>
 <script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async="async"></script>
-<script type="text/javascript" src="../../../../scripts/sourceset_dependencies.js" async="async"></script>
-<link href="../../../../styles/style.css" rel="Stylesheet">
-<link href="../../../../styles/main.css" rel="Stylesheet">
-<link href="../../../../styles/prism.css" rel="Stylesheet">
-<link href="../../../../styles/logo-styles.css" rel="Stylesheet">
-<link href="../../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
-<script type="text/javascript" src="../../../../scripts/safe-local-storage_blocking.js"></script>
-<script type="text/javascript" src="../../../../scripts/navigation-loader.js" async="async"></script>
-<script type="text/javascript" src="../../../../scripts/platform-content-handler.js" async="async"></script>
-<script type="text/javascript" src="../../../../scripts/main.js" defer="defer"></script>
-<script type="text/javascript" src="../../../../scripts/prism.js" async="async"></script>
-<script type="text/javascript" src="../../../../ui-kit/ui-kit.min.js" defer="defer"></script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer="defer"></script>
 </head>
 <body>
 <div class="root">
     <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
-            <a class="library-name--link" href="../../../../index.html" tabindex="1">
+            <a class="library-name--link" href="../../../index.html" tabindex="1">
                     TrustPin Kotlin SDK
             </a>
         <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
@@ -104,12 +104,12 @@
         </nav>
         <div id="resizer" class="resizer" data-item-type="BAR"></div>
         <div id="main" data-item-type="SECTION" role="main">
-<div class="main-content" data-page-type="member" id="content" pageIds="TrustPin Kotlin SDK::cloud.trustpin.kotlin.sdk/TrustPin.Companion/fetchCertificate/#kotlin.String#kotlin.Int#kotlin.Long/PointingToDeclaration//-251573632">
-  <div class="breadcrumbs"><a href="../../../../index.html">TrustPin Kotlin SDK</a><span class="delimiter">/</span><a href="../../index.html">cloud.trustpin.kotlin.sdk</a><span class="delimiter">/</span><a href="../index.html">TrustPin</a><span class="delimiter">/</span><a href="index.html">Companion</a><span class="delimiter">/</span><span class="current">fetchCertificate</span></div>
+<div class="main-content" data-page-type="member" id="content" pageIds="TrustPin Kotlin SDK::cloud.trustpin.kotlin.sdk/TrustPin/addConfigurationChangeListener/#cloud.trustpin.kotlin.sdk.TrustPinConfigurationChangeListener/PointingToDeclaration//-251573632">
+  <div class="breadcrumbs"><a href="../../../index.html">TrustPin Kotlin SDK</a><span class="delimiter">/</span><a href="../index.html">cloud.trustpin.kotlin.sdk</a><span class="delimiter">/</span><a href="index.html">TrustPin</a><span class="delimiter">/</span><span class="current">addConfigurationChangeListener</span></div>
   <div class="cover ">
-    <h1 class="cover"><span>fetch</span><wbr></wbr><span><span>Certificate</span></span></h1>
+    <h1 class="cover"><span>add</span><wbr></wbr><span>Configuration</span><wbr></wbr><span>Change</span><wbr></wbr><span><span>Listener</span></span></h1>
   </div>
-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/main"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="fetch-certificate.html"><span class="token function">fetchCertificate</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">host<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">port<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">443</span><span class="token punctuation">, </span></span><span class="parameter ">timeout<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator"> = </span>TrustPinConstants.DEFAULT_OPERATION_TIMEOUT_MS</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><p class="paragraph">Fetches a leaf certificate from the default TrustPin instance.</p><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":/main" data-filterable-set=":/main"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../fetch-certificate.html"><span>TrustPin.</span><wbr></wbr><span>fetch</span><wbr></wbr><span><span>Certificate</span></span></a></div></span></div><div></div></div></div></div></div></div>
+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="add-configuration-change-listener.html"><span class="token function">addConfigurationChangeListener</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">listener<span class="token operator">: </span><a href="../-trust-pin-configuration-change-listener/index.html">TrustPinConfigurationChangeListener</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-trust-pin-listener-registration/index.html">TrustPinListenerRegistration</a></div><p class="paragraph">Registers a listener that is called after the pinning configuration in use changes. Use it to close idle connections to the listed domains. Several listeners may be registered. Returns a registration; closing it removes the listener.</p><p class="paragraph">Connections that are already open are not closed by the SDK.</p><span class="kdoc-tag"><h4 class="">Return</h4><p class="paragraph">The registration of <a href="add-configuration-change-listener.html">listener</a>.</p></span><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":/main" data-filterable-set=":/main"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>listener</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Receives the changes of this instance only.</p></div></div></div></div></div></div></div>
 </div>
     <div class="footer">
         <div class="footer--container">

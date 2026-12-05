@@ -2,7 +2,7 @@
 <html class="no-js" lang="en">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
-    <title>fetchCertificateBlocking</title>
+    <title>TrustPinConfigurationChangeListener</title>
     <link href="../../../images/logo-icon.svg" rel="icon" type="image/svg">
         <script>var pathToRoot = "../../../";</script>
     <script>document.documentElement.classList.replace("no-js", "js");</script>
@@ -104,12 +104,36 @@
         </nav>
         <div id="resizer" class="resizer" data-item-type="BAR"></div>
         <div id="main" data-item-type="SECTION" role="main">
-<div class="main-content" data-page-type="member" id="content" pageIds="TrustPin Kotlin SDK::cloud.trustpin.kotlin.sdk/TrustPin/fetchCertificateBlocking/#kotlin.String#kotlin.Int#kotlin.Long/PointingToDeclaration//-251573632">
-  <div class="breadcrumbs"><a href="../../../index.html">TrustPin Kotlin SDK</a><span class="delimiter">/</span><a href="../index.html">cloud.trustpin.kotlin.sdk</a><span class="delimiter">/</span><a href="index.html">TrustPin</a><span class="delimiter">/</span><span class="current">fetchCertificateBlocking</span></div>
+<div class="main-content" data-page-type="classlike" id="content" pageIds="TrustPin Kotlin SDK::cloud.trustpin.kotlin.sdk/TrustPinConfigurationChangeListener///PointingToDeclaration//-251573632">
+  <div class="breadcrumbs"><a href="../../../index.html">TrustPin Kotlin SDK</a><span class="delimiter">/</span><a href="../index.html">cloud.trustpin.kotlin.sdk</a><span class="delimiter">/</span><span class="current">TrustPinConfigurationChangeListener</span></div>
   <div class="cover ">
-    <h1 class="cover"><span>fetch</span><wbr></wbr><span>Certificate</span><wbr></wbr><span><span>Blocking</span></span></h1>
+    <h1 class="cover"><span>Trust</span><wbr></wbr><span>Pin</span><wbr></wbr><span>Configuration</span><wbr></wbr><span>Change</span><wbr></wbr><span><span>Listener</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/main"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token keyword">interface </span><a href="index.html">TrustPinConfigurationChangeListener</a></div><p class="paragraph">Receives <a href="../-trust-pin-configuration-change/index.html">TrustPinConfigurationChange</a> events of one TrustPin instance. Register it with <a href="../-trust-pin/add-configuration-change-listener.html">TrustPin.addConfigurationChangeListener</a>.</p><p class="paragraph">Use it to close idle connections to the affected domains. The listener observes only: it cannot change a verification. It is called on a thread of the SDK, never while a connection is being verified, and the events of one instance arrive in the order the changes took effect. An exception it throws is ignored and does not affect other listeners.</p></div></div>
   </div>
-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-overloads/index.html"><span class="token annotation builtin">JvmOverloads</span></a></div></div><span class="token keyword">fun </span><a href="fetch-certificate-blocking.html"><span class="token function">fetchCertificateBlocking</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">host<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">port<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">443</span><span class="token punctuation">, </span></span><span class="parameter ">timeout<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator"> = </span>TrustPinConstants.DEFAULT_OPERATION_TIMEOUT_MS</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><p class="paragraph">Blocking version of <a href="fetch-certificate.html">fetchCertificate</a>. Must not be called from the Android main thread.</p><h4 class="tableheader">Throws</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":/main" data-filterable-set=":/main"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-state-exception/index.html"><span>Illegal</span><wbr></wbr><span>State</span><wbr></wbr><span><span>Exception</span></span></a></div></span></div><div><div class="title"><p class="paragraph">if called from the Android main thread</p></div></div></div></div></div></div></div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1435707216%2FFunctions%2F-251573632" anchor-label="onConfigurationChange" id="-1435707216%2FFunctions%2F-251573632" data-filterable-set=":/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/main" data-filterable-set=":/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-configuration-change.html"><span>on</span><wbr></wbr><span>Configuration</span><wbr></wbr><span><span>Change</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1435707216%2FFunctions%2F-251573632"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/main"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="on-configuration-change.html"><span class="token function">onConfigurationChange</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">change<span class="token operator">: </span><a href="../-trust-pin-configuration-change/index.html">TrustPinConfigurationChange</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Called after <a href="on-configuration-change.html">change</a> has taken effect.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
     <div class="footer">
         <div class="footer--container">
