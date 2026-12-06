@@ -25,7 +25,6 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
@@ -51,9 +50,9 @@ android {
 }
 
 dependencies {
-    implementation("cloud.trustpin:kotlin-sdk:8.0.0")
-    implementation("cloud.trustpin:trustpin-okhttp:8.0.0")
-    implementation("cloud.trustpin:kotlin-attest:8.0.0")
+    implementation("cloud.trustpin:kotlin-sdk:7.1.2")
+    implementation("cloud.trustpin:trustpin-okhttp:7.1.2")
+    implementation("cloud.trustpin:kotlin-attest:7.1.2")
 
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")

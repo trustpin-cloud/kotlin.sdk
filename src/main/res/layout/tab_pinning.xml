@@ -210,12 +210,12 @@
                         android:text="@string/test_connection" />
 
                     <Button
-                        android:id="@+id/btnValidateConnection"
+                        android:id="@+id/btnFetchCertificate"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
                         android:layout_weight="1"
-                        android:text="@string/validate_connection" />
+                        android:text="@string/fetch_certificate" />
                 </LinearLayout>
 
                 <TextView

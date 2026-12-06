@@ -24,7 +24,7 @@ class MainViewModelFactory(
             configurePinning = { logger -> locator.configurePinningUseCase(logger) },
             configureFromAssets = { logger -> locator.configurePinningFromAssetsUseCase(logger) },
             testConnection = { logger -> locator.testPinnedConnectionUseCase(logger) },
-            validateConnection = { logger -> locator.validateConnectionUseCase(logger) },
+            fetchCertificate = { logger -> locator.fetchCertificateUseCase(logger) },
             attestationRepository = locator.attestationRepository,
             setUpAttestation = { logger -> locator.setUpAttestationUseCase(logger) },
             callProtectedEndpoint = { logger -> locator.callProtectedEndpointUseCase(logger) },

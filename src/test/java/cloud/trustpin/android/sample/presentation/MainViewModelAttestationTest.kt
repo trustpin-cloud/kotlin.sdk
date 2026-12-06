@@ -37,7 +37,7 @@ class MainViewModelAttestationTest {
             configurePinning = { error("not used") },
             configureFromAssets = { error("not used") },
             testConnection = { error("not used") },
-            validateConnection = { error("not used") },
+            fetchCertificate = { error("not used") },
             attestationRepository = attestation,
             setUpAttestation = { logger -> SetUpAttestationUseCase(configuration, attestation, logger) },
             callProtectedEndpoint = { logger -> CallProtectedEndpointUseCase(attestation, logger) },

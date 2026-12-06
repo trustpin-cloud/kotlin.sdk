@@ -98,8 +98,8 @@ class MainActivity : AppCompatActivity() {
         pinning.btnTestConnection.setOnClickListener {
             viewModel.dispatch(UiAction.TestConnection(pinning.etTestUrl.text.toString()))
         }
-        pinning.btnValidateConnection.setOnClickListener {
-            viewModel.dispatch(UiAction.ValidateConnection(pinning.etTestUrl.text.toString()))
+        pinning.btnFetchCertificate.setOnClickListener {
+            viewModel.dispatch(UiAction.FetchCertificate(pinning.etTestUrl.text.toString()))
         }
         pinning.tvDashboardLink.setOnClickListener { openDashboardLink() }
 
@@ -154,7 +154,7 @@ class MainActivity : AppCompatActivity() {
             UiState.Status.NotConfigured -> getString(R.string.status_not_configured)
             UiState.Status.Configured -> getString(R.string.status_configured)
             UiState.Status.Testing -> getString(R.string.status_testing)
-            UiState.Status.ValidatingConnection -> getString(R.string.status_validating_connection)
+            UiState.Status.FetchingCertificate -> getString(R.string.status_fetching_cert)
         }
 
         val canEditCredentials = !state.isConfigured && !state.isWorking
@@ -171,7 +171,7 @@ class MainActivity : AppCompatActivity() {
         pinning.btnSetupFromAssets.isEnabled = canEditCredentials
 
         pinning.btnTestConnection.isEnabled = state.isConfigured && !state.isWorking
-        pinning.btnValidateConnection.isEnabled = state.isConfigured && !state.isWorking
+        pinning.btnFetchCertificate.isEnabled = !state.isWorking
     }
 
     private fun renderAttestation(state: UiState) {

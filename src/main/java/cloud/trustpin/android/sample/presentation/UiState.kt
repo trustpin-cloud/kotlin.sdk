@@ -19,7 +19,7 @@ data class UiState(
 ) {
     val isAttestationSetUp: Boolean get() = attestationStatus != AttestationStatus.NotSetUp
 
-    enum class Status { NotConfigured, Configured, Testing, ValidatingConnection }
+    enum class Status { NotConfigured, Configured, Testing, FetchingCertificate }
 
     /** One bottom-navigation tab per SDK feature. */
     enum class Tab { Pinning, Attestation }
