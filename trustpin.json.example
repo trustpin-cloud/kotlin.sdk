@@ -1,7 +1,7 @@
 {
   "organization_id": "YOUR_ORGANIZATION_ID",
   "project_id": "YOUR_PROJECT_ID",
-  "public_key": "YOUR_BASE64_PUBLIC_KEY",
+  "public_keys": { "es512": "YOUR_BASE64_ES512_PUBLIC_KEY" },
   "mode": "strict",
   "attest_verifier_url": "https://verifier.example.com",
   "attested_hosts": [

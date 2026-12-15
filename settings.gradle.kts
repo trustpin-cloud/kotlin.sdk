@@ -14,6 +14,9 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
+        maven("https://maven.trustpin.cloud") {
+            content { includeGroup("cloud.trustpin") }
+        }
         google()
         mavenCentral()
     }

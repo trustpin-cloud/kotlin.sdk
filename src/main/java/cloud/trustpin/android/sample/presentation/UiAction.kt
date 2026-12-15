@@ -16,7 +16,7 @@ sealed interface UiAction {
 
     data class TestConnection(val url: String) : UiAction
 
-    data class FetchCertificate(val url: String) : UiAction
+    data class ValidateConnection(val url: String) : UiAction
 
     data object ClearLog : UiAction
 

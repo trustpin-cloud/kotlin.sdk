@@ -58,7 +58,7 @@ class TrustPinConfigurationRepository(
             TrustPinConfiguration(
                 credentials.organizationId,
                 credentials.projectId,
-                credentials.publicKey,
+                publicKeys = mapOf("es512" to credentials.publicKey),
                 mode = credentials.mode,
                 embeddedConfiguration = seed,
             ).withAndroidStorage(applicationContext)
@@ -85,7 +85,7 @@ class TrustPinConfigurationRepository(
         PinningCredentials(
             organizationId = configuration.organizationId,
             projectId = configuration.projectId,
-            publicKey = configuration.publicKey,
+            publicKey = configuration.publicKeys["es512"].orEmpty(),
             mode = configuration.mode,
         )
     }

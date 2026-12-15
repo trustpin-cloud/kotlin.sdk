@@ -10,11 +10,11 @@ import cloud.trustpin.android.sample.domain.usecase.CallProtectedEndpointUseCase
 import cloud.trustpin.android.sample.domain.usecase.CallSensitiveOperationUseCase
 import cloud.trustpin.android.sample.domain.usecase.ConfigurePinningFromAssetsUseCase
 import cloud.trustpin.android.sample.domain.usecase.ConfigurePinningUseCase
-import cloud.trustpin.android.sample.domain.usecase.FetchCertificateUseCase
 import cloud.trustpin.android.sample.domain.usecase.ResetAttestationUseCase
 import cloud.trustpin.android.sample.domain.usecase.SetUpAttestationUseCase
 import cloud.trustpin.android.sample.domain.usecase.SignOutUseCase
 import cloud.trustpin.android.sample.domain.usecase.TestPinnedConnectionUseCase
+import cloud.trustpin.android.sample.domain.usecase.ValidateConnectionUseCase
 import cloud.trustpin.kotlin.sdk.TrustPinMode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -36,7 +36,7 @@ class MainViewModel(
     private val configurePinning: (logger: UiLogSink) -> ConfigurePinningUseCase,
     private val configureFromAssets: (logger: UiLogSink) -> ConfigurePinningFromAssetsUseCase,
     private val testConnection: (logger: UiLogSink) -> TestPinnedConnectionUseCase,
-    private val fetchCertificate: (logger: UiLogSink) -> FetchCertificateUseCase,
+    private val validateConnection: (logger: UiLogSink) -> ValidateConnectionUseCase,
     private val attestationRepository: AttestationRepository,
     private val setUpAttestation: (logger: UiLogSink) -> SetUpAttestationUseCase,
     private val callProtectedEndpoint: (logger: UiLogSink) -> CallProtectedEndpointUseCase,
@@ -74,7 +74,7 @@ class MainViewModel(
             is UiAction.Configure -> handleConfigure(action)
             UiAction.ConfigureFromAssets -> handleConfigureFromAssets()
             is UiAction.TestConnection -> handleTestConnection(action.url)
-            is UiAction.FetchCertificate -> handleFetchCertificate(action.url)
+            is UiAction.ValidateConnection -> handleValidateConnection(action.url)
             UiAction.ClearLog -> _state.update { it.copy(logEntries = emptyList()) }
             UiAction.SetupAttestation -> handleSetupAttestation()
             UiAction.CallProtectedEndpoint -> handleCallProtected()
@@ -213,16 +213,16 @@ class MainViewModel(
         }
     }
 
-    private fun handleFetchCertificate(url: String) {
+    private fun handleValidateConnection(url: String) {
         viewModelScope.launch {
-            _state.update { it.copy(isWorking = true, status = UiState.Status.FetchingCertificate) }
+            _state.update { it.copy(isWorking = true, status = UiState.Status.ValidatingConnection) }
             try {
-                fetchCertificate(logSink).invoke(url.trim())
+                validateConnection(logSink).invoke(url.trim())
                 _state.update {
                     it.copy(
                         isWorking = false,
                         status = if (it.isConfigured) UiState.Status.Configured else UiState.Status.NotConfigured,
-                        transientMessage = "Certificate fetched successfully!",
+                        transientMessage = "Connection accepted by TrustPin",
                     )
                 }
             } catch (e: DomainError) {
@@ -230,7 +230,7 @@ class MainViewModel(
                     it.copy(
                         isWorking = false,
                         status = if (it.isConfigured) UiState.Status.Configured else UiState.Status.NotConfigured,
-                        transientMessage = "Fetch certificate failed: ${e.message}",
+                        transientMessage = "Connection check failed: ${e.message}",
                     )
                 }
             }
