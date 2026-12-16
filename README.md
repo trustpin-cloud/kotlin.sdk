@@ -118,7 +118,7 @@ A project that declares its repositories in `build.gradle` (`allprojects { repos
 
 ```kotlin
 dependencies {
-    implementation("cloud.trustpin:kotlin-sdk:9.0.0")
+    implementation("cloud.trustpin:kotlin-sdk:9.1.0")
 }
 ```
 
@@ -126,7 +126,7 @@ dependencies {
 
 ```groovy
 dependencies {
-    implementation 'cloud.trustpin:kotlin-sdk:9.0.0'
+    implementation 'cloud.trustpin:kotlin-sdk:9.1.0'
 }
 ```
 
@@ -136,7 +136,7 @@ dependencies {
 <dependency>
     <groupId>cloud.trustpin</groupId>
     <artifactId>kotlin-sdk</artifactId>
-    <version>9.0.0</version>
+    <version>9.1.0</version>
 </dependency>
 ```
 
@@ -150,8 +150,8 @@ Thin, optional integration artifacts published alongside the SDK, versioned in l
 
 ```kotlin
 dependencies {
-    implementation("cloud.trustpin:trustpin-okhttp:9.0.0")  // OkHttp
-    implementation("cloud.trustpin:trustpin-ktor:9.0.0")    // Ktor (OkHttp engine); includes trustpin-okhttp
+    implementation("cloud.trustpin:trustpin-okhttp:9.1.0")  // OkHttp
+    implementation("cloud.trustpin:trustpin-ktor:9.1.0")    // Ktor (OkHttp engine); includes trustpin-okhttp
 }
 ```
 
@@ -370,7 +370,7 @@ app/src/ff/assets/trustpin.json      ← overrides for the `ff` product flavor
 
 ### Notes
 
-- **Default instance only.** File-based setup configures `TrustPin.default`. Named instances (`TrustPin.instance(id)`) continue to use programmatic `TrustPinConfiguration(...)`.
+- **Any instance.** `fromAssets` returns a configuration for `TrustPin.default` or for a named instance (`TrustPin.instance(id).setup(...)`). Give each instance its own configuration, for example one asset file per instance with `fromAssets(context, fileName = "trustpin-payments.json")`.
 - **Android only.** The hardened JVM JAR does not include `fromAssets`.
 - **The file is bundled into the APK** — The keys of `public_keys` are verification keys for signed pin payloads, not key material.
 - **Failure modes** (file missing, malformed JSON, invalid `mode`, non-HTTPS `configuration_url`, etc.) all surface as `TrustPinError.InvalidProjectConfig`. A descriptive reason is written to logcat under the `[TrustPin]` tag. A `configuration_url` whose host is loopback or a private or reserved IP address is accepted by `fromAssets` and rejected by `setup()` with `TrustPinError.InvalidProjectConfig`.
@@ -602,9 +602,11 @@ Certificate authority policies are not applied on the JVM build. A connection is
 
 ## 📈 Verification outcome and configuration changes
 
-Every verification verdict is also delivered to `TrustPinValidationListener.onValidationOutcome(instanceId, domain, outcome)`, which has an empty default implementation, in addition to `onValidationSuccess` and `onValidationFailure`; a listener written for 7.x compiles unchanged. `validateCertificateChain` returns the same outcome. A `TrustPinVerificationOutcome` tells whether the verification was accepted, which kind of pin matched (`TrustPinMatchedPin`: `LEAF_CERTIFICATE`, `LEAF_KEY`, `ISSUER_KEY`, `ROOT_KEY`, `NO_PIN`) and whether the domain's certificate authority policy would have matched (`TrustPinCACoverage`: `MATCHED`, `NOT_MATCHED`, `NOT_CONFIGURED`, `UNSUPPORTED`, `EXPIRED`, `INELIGIBLE_ORIGIN`, `INVALID_POLICY`, `UNAVAILABLE`).
+Every verification verdict is also delivered to `TrustPinValidationListener.onValidationOutcome(instanceId, domain, outcome)`, which has an empty default implementation, in addition to `onValidationSuccess` and `onValidationFailure`; a listener written for 7.x compiles unchanged once the `presentedCertificate` parameter of its `onValidationFailure` is declared as `X509Certificate?`. `validateCertificateChain` returns the same outcome. A `TrustPinVerificationOutcome` tells whether the verification was accepted, which kind of pin matched (`TrustPinMatchedPin`: `LEAF_CERTIFICATE`, `LEAF_KEY`, `ISSUER_KEY`, `ROOT_KEY`, `NO_PIN`) and whether the domain's certificate authority policy would have matched (`TrustPinCACoverage`: `MATCHED`, `NOT_MATCHED`, `NOT_CONFIGURED`, `UNSUPPORTED`, `EXPIRED`, `INELIGIBLE_ORIGIN`, `INVALID_POLICY`, `UNAVAILABLE`).
 
 A server whose certificate chain the system does not trust, or whose certificate is not valid for the host, is refused in every pinning mode and reported to the validation listener with `TrustPinError.PlatformTrustFailed`.
+
+A connection whose server presents an empty certificate chain, or one longer than the SDK accepts, is refused the same way. A connection to a domain that has no leaf pin and no certificate authority authorization that applies is refused with `TrustPinError.AllPinsExpired`; when the domain's certificate authority policy could not be checked for the connection, it is refused with `TrustPinError.InvalidServerCert`. Both are reported to the validation listener.
 
 `addConfigurationChangeListener(listener)` registers a listener that is called after the pinning configuration in use changes. Use it to close idle connections to the listed domains. Several listeners may be registered; the call returns a `TrustPinListenerRegistration`, and `close()` on it removes the listener. Connections that are already open are not closed by the SDK.
 
@@ -681,7 +683,7 @@ same version, starting with 7.0.0.
 
 ```kotlin
 dependencies {
-    implementation("cloud.trustpin:kotlin-attest:9.0.0")
+    implementation("cloud.trustpin:kotlin-attest:9.1.0")
 }
 ```
 
@@ -746,7 +748,7 @@ for Java) discards the attested key so the next request attests a new one.
 
 **Verifier compatibility.** kotlin-attest 7.1.x and later require an attestation
 verifier at contract version 2 or later: verifier 1.0.0 or later. With an older verifier the state is
-`Failed(VerifierIncompatible, …)` and no header is sent.
+`Failed(VerifierIncompatible, …)` and no header is sent. Verifier 2.0.0 is the current release.
 
 **Sensitive operations.** For an operation your backend must not accept on a
 reused token alone (a payment, a change of beneficiary), ask for an assertion
@@ -819,7 +821,7 @@ try {
 } catch (e: TrustPinError.PinsMismatch) {
     // Certificate doesn't match configured pins — potential MITM.
 } catch (e: TrustPinError.AllPinsExpired) {
-    // All pins for the domain have expired.
+    // All pins for the domain have expired, or the domain has no leaf pin and no certificate authority authorization applies.
 } catch (e: TrustPinError.InvalidServerCert) {
     // The domain is not a bare hostname, or the chain is not readable.
 } catch (e: TrustPinError.InvalidProjectConfig) {
@@ -1025,7 +1027,7 @@ class TrustPinVerificationOutcome {
 }
 
 interface TrustPinValidationListener {
-    fun onValidationFailure(instanceId: String, domain: String, error: TrustPinError, presentedCertificate: X509Certificate)
+    fun onValidationFailure(instanceId: String, domain: String, error: TrustPinError, presentedCertificate: X509Certificate?)
     fun onValidationSuccess(instanceId: String, domain: String) {}
     fun onValidationOutcome(instanceId: String, domain: String, outcome: TrustPinVerificationOutcome) {}
 }
@@ -1235,7 +1237,7 @@ class TrustPinIntegrationTest {
 
 ### Certificate verification fails
 - Confirm the domain is registered in the TrustPin dashboard.
-- `PlatformTrustFailed`: the system does not trust the server's chain, or the certificate does not list the host among its DNS alternative names.
+- `PlatformTrustFailed`: the system does not trust the server's chain, the certificate does not list the host among its DNS alternative names, or the server presented an empty or too long chain.
 - Pass a bare hostname in ASCII form, without scheme, port or path.
 - Verify pins haven't expired.
 - Test with `TrustPinMode.PERMISSIVE` first.
